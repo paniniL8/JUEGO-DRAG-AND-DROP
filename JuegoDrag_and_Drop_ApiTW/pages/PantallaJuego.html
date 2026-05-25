@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelQuest - Nivel 1: Aventura Épica</title>
+    <link rel="stylesheet" href="../css/estilosJ.css">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="../js/databaseUtils.js"></script>
+    <script src="../js/cronometro.js"></script>
+    <script src="../js/JSpJuego.js"></script>
+    <script src="../js/principal.js"></script>
+</head>
+
+<body>
+    <!-- Partículas de fondo épicas -->
+    <div class="epic-game-particles"></div>
+    <div class="epic-game-glow"></div>
+    
+    <script>
+        // Inicializar el juego cuando la página se carga
+        window.addEventListener('DOMContentLoaded', function() {
+            iniciar();
+            iniciarCronometro();
+            actualizarPuntaje();
+        });
+    </script>
+
+    <!-- Header épico del juego -->
+    <header class="game-header">
+        <div class="header-left">
+            <div class="audio-controls-game">
+                <button id="b1" class="audio-btn-game" onclick="PlayAudio()" title="Música épica ON">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="b2" class="audio-btn-game" onclick="PauseAudio()" title="Música épica OFF">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <h1 class="level-title">
+                <span class="level-text">Nivel</span>
+                <span class="level-number">01</span>
+            </h1>
+        </div>
+        
+        <div class="header-right">
+            <div class="game-stats">
+                <div class="stat-container">
+                    <div class="stat-label">Tiempo</div>
+                    <div id="cronometro" class="stat-value">00:00:00</div>
+                </div>
+                <div class="stat-container">
+                    <div class="stat-label">Puntos</div>
+                    <div id="puntaje" class="stat-value">Puntaje: 0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Área principal del juego -->
+    <main class="game-area">
+        <!-- Sección de casas épicas -->
+        <section class="houses-section">
+            <h2 class="section-title">
+                <i class="fas fa-home"></i>
+                Casas de los Personajes
+                <i class="fas fa-home"></i>
+            </h2>
+            
+            <div class="houses-container" id="lienzoContainer">
+                <div id="lienzo1" class="house-slot lienzo">
+                    <div class="house-label">Casa 1</div>
+                </div>
+                <div id="lienzo2" class="house-slot lienzo">
+                    <div class="house-label">Casa 2</div>
+                </div>
+                <div id="lienzo3" class="house-slot lienzo">
+                    <div class="house-label">Casa 3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de personajes épicos -->
+        <section class="characters-section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Arrastra los Personajes
+                <i class="fas fa-users"></i>
+            </h2>
+            
+            <div class="characters-container" id="cajasimagenes">
+                <!-- Los personajes se cargan dinámicamente aquí -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Mensajes épicos del juego -->
+    <div id="mensajeJuego" class="mensaje"></div>
+    <div id="nombrePersonaje" class="character-name-display"></div>
+
+    <!-- Botones de navegación épicos -->
+    <div class="nav-buttons">
+        <button id="hh" class="nav-btn secondary" onclick="irAPantallaPrincipal()">
+            <i class="fas fa-arrow-left"></i>
+            <span>Menú Principal</span>
+        </button>
+    </div>
+
+    <script>
+        // Función para redirigir a la pantalla principal
+        function irAPantallaPrincipal() {
+            window.location.href = "../index.html";
+        }
+    </script>
+
+    <!-- Audio épico -->
+    <audio id="musicaFondo" src="../media/MusicaFondo.wav" preload="auto"></audio>
+</body>
+</html>

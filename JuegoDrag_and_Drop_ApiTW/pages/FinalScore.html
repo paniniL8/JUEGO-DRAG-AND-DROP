@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PixelQuest - Salón de la Fama Épica</title>
+  <link rel="stylesheet" href="../css/ScoreEstilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="../media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script src="../js/principal.js"></script>
+</head>
+
+<body class="final-score">
+  <!-- Partículas de fondo épicas -->
+  <div class="epic-score-particles"></div>
+  <div class="epic-score-glow"></div>
+  
+  <!-- Elementos decorativos de celebración -->
+  <div class="celebration-fireworks">
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+  </div>
+
+  <!-- Canvas oculto para efectos -->
+  <canvas id="gameCanvas" width="800" height="600" style="display:none;"></canvas>
+
+  <!-- Pantalla principal de felicitaciones épica -->
+  <div id="congratulationsScreen" class="epic-congratulations">
+    <!-- Header épico de victoria -->
+    <header class="victory-header">
+      <div class="victory-crown">
+        <i class="fas fa-crown"></i>
+      </div>
+      <h1 class="victory-title">
+        <span class="title-line">¡VICTORIA</span>
+        <span class="title-line">ÉPICA!</span>
+      </h1>
+      <div class="victory-subtitle">
+        ¡Excelente trabajo, <span id="playerAlias" class="player-name">Jugador Legendario</span>!
+      </div>
+    </header>
+
+    <!-- Sección de estadísticas épicas -->
+    <main class="stats-section">
+      <div class="epic-stats-container">
+        <div class="stat-card primary">
+          <div class="stat-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Puntuación Final</div>
+            <div id="finalScore" class="stat-value">0</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+
+        <div class="stat-card secondary">
+          <div class="stat-icon">
+            <i class="fas fa-stopwatch"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Mejor Tiempo</div>
+            <div id="bestTime" class="stat-value">--:--:--</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+
+        <div class="stat-card tertiary">
+          <div class="stat-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-label">Nivel Alcanzado</div>
+            <div class="stat-value">Leyenda</div>
+          </div>
+          <div class="stat-glow"></div>
+        </div>
+      </div>
+
+      <!-- Mensaje motivacional épico -->
+      <div class="motivation-section">
+        <div class="motivation-card">
+          <i class="fas fa-rocket motivation-icon"></i>
+          <h2 id="Motivacion" class="motivation-text">¡Sigue así! Cada juego es una oportunidad para superarte</h2>
+          <div class="achievement-badges">
+            <span class="badge">
+              <i class="fas fa-medal"></i>
+              Maestro del Drag & Drop
+            </span>
+            <span class="badge">
+              <i class="fas fa-lightning-bolt"></i>
+              Velocidad Épica
+            </span>
+            <span class="badge">
+              <i class="fas fa-brain"></i>
+              Estratega Legendario
+            </span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sección de puntuaciones épicas -->
+    <section class="leaderboard-section">
+      <div class="leaderboard-header">
+        <h2 class="leaderboard-title">
+          <i class="fas fa-crown"></i>
+          Salón de la Fama
+          <i class="fas fa-crown"></i>
+        </h2>
+        <button id="verPuntuaciones" class="epic-button toggle">
+          <span class="button-content">
+            <i class="fas fa-chart-line"></i>
+            <span class="button-text">Ver Rankings</span>
+          </span>
+          <div class="button-ripple"></div>
+        </button>
+      </div>
+
+      <div id="tablaPuntuacionesContenedor" class="leaderboard-container">
+        <div class="table-wrapper">
+          <table id="tablaPuntuaciones" class="epic-leaderboard">
+            <thead>
+              <tr>
+                <th>
+                  <i class="fas fa-hashtag"></i>
+                  Posición
+                </th>
+                <th>
+                  <i class="fas fa-user"></i>
+                  Alias
+                </th>
+                <th>
+                  <i class="fas fa-star"></i>
+                  Puntos
+                </th>
+                <th>
+                  <i class="fas fa-clock"></i>
+                  Mejor Tiempo
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filas de la tabla de puntajes se cargan dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles de navegación épicos -->
+    <div class="navigation-section">
+      <div class="nav-controls">
+        <button class="epic-button primary" onclick="window.location.href='../index.html'">
+          <span class="button-content">
+            <i class="fas fa-redo"></i>
+            <span class="button-text">Jugar de Nuevo</span>
+          </span>
+          <div class="button-glow"></div>
+        </button>
+
+        <button class="epic-button secondary" onclick="window.location.href='../index.html'">
+          <span class="button-content">
+            <i class="fas fa-home"></i>
+            <span class="button-text">Menú Principal</span>
+          </span>
+        </button>
+
+        <button class="epic-button tertiary" onclick="shareScore()">
+          <span class="button-content">
+            <i class="fas fa-share"></i>
+            <span class="button-text">Compartir</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles de audio épicos -->
+    <div class="audio-controls-score">
+      <button id="b1" class="audio-btn-score" onclick="PlayAudio()" title="Música épica ON">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+      <button id="b2" class="audio-btn-score" onclick="PauseAudio()" title="Música épica OFF">
+        <i class="fa-solid fa-volume-xmark"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/databaseUtils.js"></script>
+  <script src="../js/Score.js"></script>
+  <script src="../js/resultados.js"></script>
+  
+  <!-- Audio épico -->
+  <audio id="musicaFondo" src="../media/MusicaFondo.wav" preload="auto"></audio>
+
+  <!-- Scripts de animaciones épicas -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animación de entrada épica
+      anime({
+        targets: '.victory-title .title-line',
+        translateY: [-100, 0],
+        opacity: [0, 1],
+        scale: [0.5, 1],
+        duration: 1000,
+        delay: anime.stagger(300),
+        easing: 'easeOutElastic(1, .6)'
+      });
+
+      // Animación de las tarjetas de estadísticas
+      anime({
+        targets: '.stat-card',
+        translateY: [50, 0],
+        opacity: [0, 1],
+        scale: [0.8, 1],
+        duration: 800,
+        delay: anime.stagger(200, {start: 500}),
+        easing: 'easeOutBack'
+      });
+
+      // Animación de la corona
+      anime({
+        targets: '.victory-crown',
+        rotate: [0, 360],
+        scale: [0, 1],
+        duration: 1500,
+        easing: 'easeOutElastic(1, .8)',
+        delay: 200
+      });
+
+      // Efectos de hover en botones
+      document.querySelectorAll('.epic-button').forEach(button => {
+        button.addEventListener('mouseenter', function() {
+          anime({
+            targets: this.querySelector('.button-ripple, .button-glow'),
+            scale: [0, 1],
+            opacity: [0, 1, 0],
+            duration: 600,
+            easing: 'easeOutQuad'
+          });
+        });
+      });
+
+      // Toggle de la tabla de puntuaciones
+      document.getElementById('verPuntuaciones').addEventListener('click', function() {
+        const container = document.getElementById('tablaPuntuacionesContenedor');
+        const table = document.getElementById('tablaPuntuaciones');
+        
+        if (table.style.display === 'none' || table.style.display === '') {
+          table.style.display = 'table';
+          anime({
+            targets: container,
+            maxHeight: ['0px', '400px'],
+            opacity: [0, 1],
+            duration: 500,
+            easing: 'easeOutQuad'
+          });
+          this.querySelector('.button-text').textContent = 'Ocultar Rankings';
+        } else {
+          anime({
+            targets: container,
+            maxHeight: ['400px', '0px'],
+            opacity: [1, 0],
+            duration: 500,
+            easing: 'easeInQuad',
+            complete: () => {
+              table.style.display = 'none';
+            }
+          });
+          this.querySelector('.button-text').textContent = 'Ver Rankings';
+        }
+      });
+    });
+
+    // Función para compartir puntuación
+    function shareScore() {
+      const score = document.getElementById('finalScore').textContent;
+      const time = document.getElementById('bestTime').textContent;
+      const text = `¡Acabo de lograr ${score} puntos en PixelQuest con un tiempo de ${time}! 🎮🏆`;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'PixelQuest - Mi Puntuación Épica',
+          text: text,
+          url: window.location.href
+        });
+      } else {
+        // Fallback para navegadores que no soportan Web Share API
+        navigator.clipboard.writeText(text).then(() => {
+          alert('¡Puntuación copiada al portapapeles!');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

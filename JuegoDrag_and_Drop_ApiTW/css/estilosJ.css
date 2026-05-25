@@ -1,0 +1,819 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Silkscreen', monospace;
+  background: linear-gradient(45deg, #0f0f1a, #1a0f2e, #2e1a3e);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fondo animado con partículas */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, #00f5ff, transparent),
+    radial-gradient(2px 2px at 40% 70%, #ff006e, transparent),
+    radial-gradient(1px 1px at 90% 40%, #ffd700, transparent),
+    radial-gradient(1px 1px at 10% 60%, #00f5ff, transparent),
+    radial-gradient(2px 2px at 70% 10%, #ff006e, transparent),
+    radial-gradient(1px 1px at 80% 80%, #ffd700, transparent);
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: sparkle 4s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.4; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(180deg); }
+  100% { opacity: 0.4; transform: scale(1) rotate(360deg); }
+}
+
+/* Header épico del juego */
+.game-header {
+  position: relative;
+  z-index: 100;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom: 4px solid #00f5ff;
+  box-shadow: 
+    0 4px 25px rgba(0, 245, 255, 0.5),
+    inset 0 2px 0 rgba(0, 245, 255, 0.3),
+    0 0 40px rgba(255, 0, 110, 0.2);
+  backdrop-filter: blur(15px);
+  animation: epicHeaderGlow 4s ease-in-out infinite;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@keyframes epicHeaderGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 25px rgba(0, 245, 255, 0.5),
+      inset 0 2px 0 rgba(0, 245, 255, 0.3),
+      0 0 40px rgba(255, 0, 110, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      0 8px 35px rgba(0, 245, 255, 0.8),
+      inset 0 2px 0 rgba(0, 245, 255, 0.5),
+      0 0 60px rgba(255, 0, 110, 0.4);
+  }
+}
+
+.header-left, .header-right {
+  flex: 1;
+}
+
+.header-center {
+  flex: 2;
+  text-align: center;
+}
+
+.level-title {
+  font-size: 2.4rem;
+  text-shadow: 
+    0 0 15px #00f5ff,
+    0 0 30px #00f5ff,
+    0 0 45px #00f5ff,
+    0 0 60px #00f5ff;
+  animation: epicTitlePulse 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes epicTitlePulse {
+  0% { 
+    text-shadow: 
+      0 0 15px #00f5ff,
+      0 0 30px #00f5ff;
+    transform: scale(1);
+    filter: hue-rotate(0deg);
+  }
+  100% { 
+    text-shadow: 
+      0 0 25px #00f5ff, 
+      0 0 40px #00f5ff,
+      0 0 55px #00f5ff,
+      0 0 70px #ff006e;
+    transform: scale(1.08);
+    filter: hue-rotate(20deg);
+  }
+}
+
+.level-text {
+  color: #00f5ff;
+}
+
+.level-number {
+  color: #ff006e;
+  margin-left: 10px;
+}
+
+/* Controles de audio épicos gamer */
+.audio-controls-game {
+  display: flex;
+  gap: 15px;
+  flex-direction: row;
+}
+
+.audio-btn-game {
+  background: linear-gradient(45deg, #ff006e, #00f5ff, #ffd700);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 12px;
+  width: 50px;
+  height: 40px;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 20px rgba(255, 0, 110, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  animation: epicAudioPulse 3s ease-in-out infinite;
+}
+
+@keyframes epicAudioPulse {
+  0%, 100% { 
+    background-position: 0% 50%;
+    box-shadow: 
+      0 4px 20px rgba(255, 0, 110, 0.4),
+      inset 0 2px 0 rgba(255, 255, 255, 0.2);
+  }
+  50% { 
+    background-position: 100% 50%;
+    box-shadow: 
+      0 8px 30px rgba(0, 245, 255, 0.6),
+      inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+
+.audio-btn-game:hover {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 
+    0 12px 35px rgba(255, 215, 0, 0.8),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  background: linear-gradient(45deg, #ffd700, #ff006e, #00f5ff);
+}
+
+/* Estadísticas épicas del juego */
+.game-stats {
+  display: flex !important;
+  gap: 15px;
+  justify-content: flex-end;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.stat-container {
+  background: rgba(0, 245, 255, 0.15) !important;
+  border: 3px solid #00f5ff !important;
+  border-radius: 15px !important;
+  padding: 12px 18px !important;
+  text-align: center !important;
+  min-width: 130px !important;
+  box-shadow: 
+    0 0 25px rgba(0, 245, 255, 0.3),
+    inset 0 0 15px rgba(255, 0, 110, 0.1) !important;
+  animation: epicStatGlow 4s ease-in-out infinite !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  /* Mejora contraste */
+  backdrop-filter: blur(4px) brightness(1.2);
+  background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,30,35,0.85)) !important;
+}
+
+.stat-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+  animation: statSweep 3s linear infinite;
+}
+
+@keyframes statSweep {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+@keyframes epicStatGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 25px rgba(0, 245, 255, 0.3),
+      inset 0 0 15px rgba(255, 0, 110, 0.1);
+    border-color: #00f5ff;
+    background: rgba(0, 245, 255, 0.15);
+  }
+  50% { 
+    box-shadow: 
+      0 0 35px rgba(255, 0, 110, 0.5),
+      inset 0 0 25px rgba(0, 245, 255, 0.2);
+    border-color: #ff006e;
+    background: rgba(255, 0, 110, 0.15);
+  }
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #00f5ff;
+  margin-bottom: 5px;
+  z-index: 2;
+  position: relative;
+}
+
+.stat-value {
+  font-size: 1.4rem !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-shadow: 
+    0 0 6px #00f5ff,
+    0 0 12px #00f5ff,
+    0 0 18px #00f5ff,
+    2px 2px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000 !important; /* Contorno tipo stroke para máxima legibilidad */
+  z-index: 2 !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Área principal del juego */
+.game-area {
+  position: relative;
+  z-index: 50;
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Títulos de sección épicos gamer */
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #ffd700;
+  margin-bottom: 35px;
+  text-shadow: 
+    0 0 20px #ffd700,
+    0 0 40px #ffd700,
+    0 0 60px #ffd700;
+  animation: epicSectionGlow 4s ease-in-out infinite;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(45deg, #00f5ff, #ff006e, #ffd700, #00f5ff);
+  background-size: 300% 300%;
+  border-radius: 10px;
+  z-index: -1;
+  opacity: 0.1;
+  animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes epicSectionGlow {
+  0%, 100% { 
+    opacity: 0.9; 
+    text-shadow: 
+      0 0 20px #ffd700,
+      0 0 40px #ffd700;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1; 
+    text-shadow: 
+      0 0 30px #ffd700, 
+      0 0 50px #ffd700,
+      0 0 70px #ffd700;
+    transform: scale(1.03);
+  }
+}
+
+.section-title i {
+  margin: 0 20px;
+  color: #ff006e;
+  animation: epicIconSpin 8s linear infinite;
+  filter: drop-shadow(0 0 10px #ff006e);
+}
+
+@keyframes epicIconSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.2); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Casas del juego */
+.houses-section {
+  margin-bottom: 50px;
+}
+
+.houses-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.house-slot, .lienzo {
+  position: relative !important;
+  width: 300px !important;
+  height: 300px !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  border: 4px solid #00f5ff !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  transition: all 0.5s ease !important;
+  box-shadow: 
+    0 0 30px rgba(0, 245, 255, 0.4),
+    inset 0 0 30px rgba(255, 0, 110, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.3) !important;
+  animation: epicHouseFloat 6s ease-in-out infinite !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  /* Estilos para imágenes de fondo */
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+.house-slot::before, .lienzo::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00f5ff, #ff006e, #ffd700, #00f5ff);
+  background-size: 400% 400%;
+  border-radius: 20px;
+  z-index: -1;
+  animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 0% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes epicHouseFloat {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg);
+    filter: brightness(1);
+  }
+  33% { 
+    transform: translateY(-10px) rotate(1deg);
+    filter: brightness(1.1);
+  }
+  66% { 
+    transform: translateY(-5px) rotate(-1deg);
+    filter: brightness(1.05);
+  }
+}
+
+.house-slot:hover, .lienzo:hover {
+  transform: scale(1.15) translateY(-20px) rotate(5deg);
+  border-color: #ffd700;
+  box-shadow: 
+    0 25px 60px rgba(255, 215, 0, 0.8),
+    inset 0 0 40px rgba(0, 245, 255, 0.3),
+    0 0 50px rgba(255, 0, 110, 0.5);
+  filter: brightness(1.2) saturate(1.2);
+}
+
+.house-label {
+  position: absolute !important;
+  top: 10px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: linear-gradient(45deg, #00f5ff, #ff006e) !important;
+  color: white !important;
+  padding: 5px 15px !important;
+  border-radius: 20px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  z-index: 100 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.imagen-casa {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  border-radius: 12px;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Sección de personajes */
+.characters-section {
+  margin-bottom: 40px;
+}
+
+.characters-container, #cajasimagenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  border: 2px solid #ff006e;
+  box-shadow: 0 0 30px rgba(255, 0, 110, 0.3);
+}
+
+.characters-container > div, #cajasimagenes > div, .character-item-epic {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 245, 255, 0.1);
+  border: 2px solid #00f5ff;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  transition: all 0.3s ease;
+  animation: characterPulse 2s ease-in-out infinite;
+}
+
+@keyframes characterPulse {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(0, 245, 255, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+.characters-container > div:hover, #cajasimagenes > div:hover {
+  transform: scale(1.1) rotate(5deg);
+  border-color: #ffd700;
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+  cursor: grabbing;
+}
+
+.characters-container div img, #cajasimagenes div img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+/* Contenedor de lienzos */
+#lienzoContainer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Botones de navegación */
+.nav-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn, .game-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.nav-btn.primary, .game-button {
+  background: linear-gradient(45deg, #00f5ff, #ff006e);
+  color: white;
+  animation: primaryBtnGlow 2s ease-in-out infinite;
+}
+
+.nav-btn.secondary {
+  background: linear-gradient(45deg, #333, #555);
+  color: white;
+  border: 2px solid #00f5ff;
+}
+
+@keyframes primaryBtnGlow {
+  0%, 100% { box-shadow: 0 4px 15px rgba(0, 245, 255, 0.3); }
+  50% { box-shadow: 0 8px 25px rgba(0, 245, 255, 0.6); }
+}
+
+.nav-btn:hover, .game-button:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.nav-btn.primary:hover, .game-button:hover {
+  box-shadow: 0 10px 30px rgba(0, 245, 255, 0.7);
+}
+
+.nav-btn.secondary:hover {
+  background: linear-gradient(45deg, #00f5ff, #0088cc);
+  border-color: #ff006e;
+}
+
+/* Mensajes del juego */
+.mensaje {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 30px;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  text-align: center;
+  z-index: 1000;
+  animation: messagePopup 0.5s ease-out;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes messagePopup {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.mensaje-verde {
+  background: linear-gradient(45deg, #00ff6b, #00cc56);
+  color: white;
+  border: 2px solid #00ff6b;
+  text-shadow: 0 0 10px rgba(0, 255, 107, 0.8);
+}
+
+.mensaje-rojo {
+  background: linear-gradient(45deg, #ff3333, #cc0000);
+  color: white;
+  border: 2px solid #ff3333;
+  text-shadow: 0 0 10px rgba(255, 51, 51, 0.8);
+}
+
+/* ==== Ajustes nuevos drag & drop refactor ==== */
+.character-item-epic {
+  width:140px; height:140px; margin:15px; background:rgba(0,0,0,0.65);
+  border:3px solid #00f5ff; border-radius:18px; display:flex; align-items:center; justify-content:center;
+  cursor:grab; position:relative; transition:transform .25s, box-shadow .25s;
+  box-shadow:0 0 15px rgba(0,245,255,.4), inset 0 0 25px rgba(0,245,255,.25);
+}
+.character-item-epic:active { cursor:grabbing; }
+.character-item-epic:hover { transform:translateY(-6px) scale(1.05); box-shadow:0 0 25px #00f5ff, inset 0 0 35px rgba(0,245,255,.4); }
+.character-sprite { width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.lienzo .nombre-personaje-en-casa { position:absolute; left:0; bottom:2px; width:100%; text-align:center; font-family:'Silkscreen',monospace; font-size:14px; color:#fff; text-shadow:0 0 6px #000,0 0 12px #ffd700; background:rgba(0,0,0,.55); padding:3px 0; letter-spacing:1px; border-top:1px solid rgba(255,255,255,.2); }
+.lienzo .imagen-personaje { filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px #00f5ff); animation:popIn .5s ease; }
+@keyframes popIn {0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg); opacity:0;}100%{transform:translate(-50%,-50%) scale(1) rotate(0); opacity:1;}}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .houses-container {
+    gap: 25px;
+  }
+  
+  .house-slot, .lienzo {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .level-title {
+    font-size: 1.5rem;
+  }
+  
+  .game-stats {
+    justify-content: center;
+  }
+  
+  .houses-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .characters-container, #cajasimagenes {
+    gap: 15px;
+    padding: 20px;
+  }
+  
+  .characters-container > div, #cajasimagenes > div {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-area {
+    padding: 20px;
+  }
+  
+  .section-title {
+    font-size: 1.2rem;
+  }
+  
+  .house-slot, .lienzo {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .characters-container > div, #cajasimagenes > div {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* ===== ELEMENTOS ADICIONALES ÉPICOS ===== */
+
+/* Panel de información del juego */
+.info-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.game-message {
+  background: linear-gradient(45deg, #00f5ff, #ff006e);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 15px;
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  animation: messageFloat 3s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.game-message.show {
+  opacity: 1;
+}
+
+@keyframes messageFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.character-name {
+  background: rgba(255, 215, 0, 0.9);
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.character-name.show {
+  opacity: 1;
+}
+
+/* Botón de regreso épico */
+.back-button-container {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 20;
+}
+
+.back-button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 25px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(45deg, #333, #555);
+  color: white;
+  border: 2px solid #00f5ff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.back-button:hover {
+  transform: translateY(-5px) scale(1.1);
+  background: linear-gradient(45deg, #00f5ff, #0088cc);
+  border-color: #ff006e;
+  box-shadow: 0 12px 30px rgba(0, 245, 255, 0.6);
+}
+
+/* Asegurar que las casas sean visibles */
+#lienzoContainer {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 40px !important;
+  flex-wrap: wrap !important;
+  margin-top: 20px !important;
+}
+
+.lienzo {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Asegurar que las estadísticas sean visibles */
+.game-stats {
+  display: flex !important;
+  gap: 15px !important;
+  justify-content: flex-end !important;
+}
+
+.stat-container {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Eliminados estilos absolutos para que tiempo y puntaje permanezcan dentro del header y no se desplacen fuera de vista */
+
+/* Ajustes responsivos para asegurar legibilidad en pantallas pequeñas */
+@media (max-width: 768px) {
+  .game-stats { flex-wrap: wrap; justify-content: center; }
+  .stat-container { min-width: 120px !important; padding: 10px 14px !important; }
+  .stat-value { font-size: 1.2rem !important; }
+}
+
+@media (max-width: 480px) {
+  .stat-container { min-width: 105px !important; padding: 8px 10px !important; }
+  .stat-value { font-size: 1.05rem !important; }
+}

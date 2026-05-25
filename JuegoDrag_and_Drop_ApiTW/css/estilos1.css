@@ -1,0 +1,554 @@
+/* ===== PIXELQUEST - ESTILOS GAMER ÉPICOS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Silkscreen', 'Anta', monospace;
+    background: url('../media/back.gif') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== EFECTOS DE FONDO ÉPICOS ===== */
+.epic-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(3px 3px at 20% 30%, #00f5ff, transparent),
+        radial-gradient(3px 3px at 40% 70%, #ff006e, transparent),
+        radial-gradient(2px 2px at 90% 40%, #ffd700, transparent),
+        radial-gradient(2px 2px at 10% 60%, #00f5ff, transparent),
+        radial-gradient(3px 3px at 70% 10%, #ff006e, transparent),
+        radial-gradient(2px 2px at 80% 80%, #ffd700, transparent),
+        radial-gradient(1px 1px at 50% 20%, #00ff88, transparent);
+    background-repeat: repeat;
+    background-size: 150px 150px;
+    animation: epicParticles 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+}
+
+@keyframes epicParticles {
+    0% { 
+        opacity: 0.4; 
+        transform: scale(1) rotate(0deg);
+        background-position: 0% 0%;
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.1) rotate(180deg);
+        background-position: 100% 100%;
+    }
+    100% { 
+        opacity: 0.4; 
+        transform: scale(1) rotate(360deg);
+        background-position: 0% 0%;
+    }
+}
+
+.epic-glow-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+    animation: epicGlow 12s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes epicGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+/* ===== CONTROLES DE AUDIO ÉPICOS ===== */
+.epic-audio-controls {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    display: flex;
+    gap: 15px;
+}
+
+.epic-audio-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #00f5ff, #ff006e);
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 20px rgba(0, 245, 255, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    animation: audioPulse 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.epic-audio-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: audioSweep 4s linear infinite;
+}
+
+@keyframes audioPulse {
+    0%, 100% { 
+        box-shadow: 
+            0 0 20px rgba(0, 245, 255, 0.5),
+            inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+    50% { 
+        box-shadow: 
+            0 0 30px rgba(255, 0, 110, 0.7),
+            inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes audioSweep {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.epic-audio-btn:hover {
+    transform: scale(1.2) rotate(10deg);
+    box-shadow: 
+        0 0 40px rgba(255, 215, 0, 0.8),
+        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.epic-audio-btn i {
+    z-index: 2;
+    position: relative;
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ===== CONTENEDOR PRINCIPAL ÉPICO ===== */
+.epic-main-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+/* ===== TÍTULO ÉPICO ===== */
+.epic-title-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    animation: titleFloat 6s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.epic-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #00f5ff;
+    box-shadow: 
+        0 0 30px rgba(0, 245, 255, 0.6),
+        inset 0 0 20px rgba(255, 0, 110, 0.2);
+    animation: logoRotate 10s linear infinite;
+    transition: all 0.3s ease;
+}
+
+.epic-logo.left {
+    animation-direction: normal;
+}
+
+.epic-logo.right {
+    animation-direction: reverse;
+}
+
+@keyframes logoRotate {
+    0% { 
+        transform: rotate(0deg);
+        box-shadow: 
+            0 0 30px rgba(0, 245, 255, 0.6),
+            inset 0 0 20px rgba(255, 0, 110, 0.2);
+    }
+    25% {
+        box-shadow: 
+            0 0 40px rgba(255, 0, 110, 0.7),
+            inset 0 0 25px rgba(0, 245, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 35px rgba(255, 215, 0, 0.8),
+            inset 0 0 30px rgba(255, 0, 110, 0.2);
+    }
+    75% {
+        box-shadow: 
+            0 0 40px rgba(0, 255, 136, 0.6),
+            inset 0 0 25px rgba(255, 215, 0, 0.3);
+    }
+    100% { 
+        transform: rotate(360deg);
+        box-shadow: 
+            0 0 30px rgba(0, 245, 255, 0.6),
+            inset 0 0 20px rgba(255, 0, 110, 0.2);
+    }
+}
+
+.epic-logo:hover {
+    transform: scale(1.2);
+    box-shadow: 
+        0 0 50px rgba(255, 215, 0, 0.9),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.epic-title {
+    font-size: 4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+    display: flex;
+    gap: 3px;
+}
+
+.title-glow {
+    display: inline-block;
+    color: #00f5ff;
+    text-shadow: 
+        0 0 20px #00f5ff,
+        0 0 40px #00f5ff,
+        0 0 60px #00f5ff;
+    animation: letterGlow 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.title-glow.epic-quest {
+    color: #ff006e;
+    text-shadow: 
+        0 0 20px #ff006e,
+        0 0 40px #ff006e,
+        0 0 60px #ff006e;
+    animation-delay: 0.5s;
+}
+
+.title-glow:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+.title-glow:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+@keyframes letterGlow {
+    0%, 100% { 
+        transform: scale(1) rotateY(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1) rotateY(5deg);
+        filter: brightness(1.3);
+    }
+}
+
+.epic-title:hover .title-glow {
+    animation-duration: 0.5s;
+    text-shadow: 
+        0 0 30px currentColor,
+        0 0 50px currentColor,
+        0 0 70px currentColor;
+}
+
+/* ===== SUBTÍTULO ÉPICO ===== */
+.epic-subtitle {
+    font-size: 1.8rem;
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 60px;
+    color: #ffd700;
+    text-shadow: 
+        0 0 15px #ffd700,
+        0 0 30px #ffd700;
+    animation: subtitlePulse 4s ease-in-out infinite;
+    line-height: 1.4;
+}
+
+@keyframes subtitlePulse {
+    0%, 100% { 
+        opacity: 0.9;
+        text-shadow: 
+            0 0 15px #ffd700,
+            0 0 30px #ffd700;
+    }
+    50% { 
+        opacity: 1;
+        text-shadow: 
+            0 0 25px #ffd700,
+            0 0 45px #ffd700,
+            0 0 60px #ffd700;
+    }
+}
+
+.epic-icon {
+    color: #00f5ff;
+    margin: 0 10px;
+    animation: iconSpin 8s linear infinite;
+    text-shadow: 0 0 20px #00f5ff;
+}
+
+@keyframes iconSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ===== BOTONES ÉPICOS ===== */
+.epic-buttons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.epic-start-button, .epic-credits-button {
+    position: relative;
+    padding: 20px 40px;
+    font-size: 1.4rem;
+    font-family: 'Silkscreen', monospace;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+    min-width: 300px;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.epic-start-button {
+    background: linear-gradient(45deg, #ff006e, #00f5ff);
+    color: white;
+    border: 3px solid #00f5ff;
+    box-shadow: 
+        0 0 30px rgba(255, 0, 110, 0.6),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    animation: startButtonGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes startButtonGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 0 30px rgba(255, 0, 110, 0.6),
+            inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 
+            0 0 50px rgba(0, 245, 255, 0.8),
+            inset 0 2px 0 rgba(255, 255, 255, 0.4);
+        transform: scale(1.05);
+    }
+}
+
+.epic-credits-button {
+    background: linear-gradient(45deg, #333, #666);
+    color: #ffd700;
+    border: 3px solid #ffd700;
+    box-shadow: 
+        0 0 25px rgba(255, 215, 0, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    animation: creditsButtonGlow 3s ease-in-out infinite;
+}
+
+@keyframes creditsButtonGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 0 25px rgba(255, 215, 0, 0.4),
+            inset 0 2px 0 rgba(255, 255, 255, 0.1);
+    }
+    50% { 
+        box-shadow: 
+            0 0 40px rgba(255, 215, 0, 0.7),
+            inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+}
+
+.button-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: buttonSweep 3s linear infinite;
+}
+
+@keyframes buttonSweep {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.epic-start-button:hover {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 
+        0 15px 50px rgba(255, 0, 110, 0.9),
+        inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    background: linear-gradient(45deg, #00f5ff, #ff006e);
+}
+
+.epic-credits-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 
+        0 12px 40px rgba(255, 215, 0, 0.8),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    background: linear-gradient(45deg, #ffd700, #ff8800);
+    color: #000;
+}
+
+.epic-start-button i, .epic-credits-button i {
+    font-size: 1.2rem;
+    animation: buttonIconPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonIconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .epic-title {
+        font-size: 2.5rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .epic-title-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .epic-logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .epic-subtitle {
+        font-size: 1.2rem;
+        padding: 0 20px;
+    }
+    
+    .epic-start-button, .epic-credits-button {
+        font-size: 1.1rem;
+        padding: 15px 30px;
+        min-width: 250px;
+    }
+    
+    .epic-audio-controls {
+        top: 20px;
+        right: 20px;
+    }
+    
+    .epic-audio-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .epic-main-container {
+        padding: 20px 10px;
+    }
+    
+    .epic-title {
+        font-size: 2rem;
+    }
+    
+    .epic-subtitle {
+        font-size: 1rem;
+    }
+    
+    .epic-start-button, .epic-credits-button {
+        font-size: 1rem;
+        padding: 12px 25px;
+        min-width: 200px;
+    }
+    
+    .epic-logo {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* ===== COMPATIBILIDAD CON ESTILOS ANTIGUOS ===== */
+#overlay {
+    /* Mantener compatibilidad */
+}
+
+#title {
+    /* Mantener compatibilidad */
+}
+
+#subtitle {
+    /* Mantener compatibilidad */
+}
+
+#logo {
+    /* Mantener compatibilidad */
+}
+
+#startButton {
+    /* Mantener compatibilidad */
+}
+
+#creditsButton {
+    /* Mantener compatibilidad */
+}
+
+#b1, #b2 {
+    /* Mantener compatibilidad */
+}

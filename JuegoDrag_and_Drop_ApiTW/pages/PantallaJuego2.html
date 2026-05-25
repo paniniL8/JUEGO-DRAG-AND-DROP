@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelQuest - Nivel 2: Desafío Final</title>
+    <link rel="stylesheet" href="../css/estilosJ2.css">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="../media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="../js/databaseUtils.js"></script>
+    <script src="../js/JSjuego2.js"></script>
+    <script src="../js/cronometro.js"></script>
+    <script src="../js/principal.js"></script>
+</head>
+
+<body>
+    <!-- Partículas de fondo épicas nivel 2 -->
+    <div class="epic-game-particles-l2"></div>
+    <div class="epic-game-glow-l2"></div>
+    
+    <!-- Header épico del juego nivel 2 -->
+    <header class="game-header-l2">
+        <div class="header-left-l2">
+            <div class="audio-controls-game-l2">
+                <button id="b1" class="audio-btn-game-l2" onclick="PlayAudio()" title="Música épica ON">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <button id="b2" class="audio-btn-game-l2" onclick="PauseAudio()" title="Música épica OFF">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-center-l2">
+            <h1 class="level-title-l2">
+                <span class="level-text-l2">Nivel</span>
+                <span class="level-number-l2">02</span>
+                <div class="subtitle-l2">¡Desafío Final!</div>
+            </h1>
+        </div>
+        
+        <div class="header-right-l2">
+            <div class="game-stats-l2">
+                <div class="stat-container-l2">
+                    <div class="stat-label-l2">Tiempo</div>
+                    <div id="cronometro" class="stat-value-l2">00:00:00</div>
+                </div>
+                <div class="stat-container-l2">
+                    <div class="stat-label-l2">Puntos</div>
+                    <div id="puntaje" class="stat-value-l2">Puntaje: 0</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Área principal del juego nivel 2 -->
+    <main class="game-area-l2">
+        <!-- Sección de casas épicas nivel 2 -->
+        <section class="houses-section-l2">
+            <h2 class="section-title-l2">
+                <i class="fas fa-crown"></i>
+                Mansiones de los Campeones
+                <i class="fas fa-crown"></i>
+            </h2>
+            
+            <div class="houses-container-l2" id="lienzoContainer">
+                <div id="lienzo1" class="house-slot-l2 lienzo">
+                    <div class="house-label-l2">Mansión 1</div>
+                    <div class="epic-border-l2"></div>
+                </div>
+                <div id="lienzo2" class="house-slot-l2 lienzo">
+                    <div class="house-label-l2">Mansión 2</div>
+                    <div class="epic-border-l2"></div>
+                </div>
+                <div id="lienzo3" class="house-slot-l2 lienzo">
+                    <div class="house-label-l2">Mansión 3</div>
+                    <div class="epic-border-l2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de personajes épicos nivel 2 -->
+        <section class="characters-section-l2">
+            <h2 class="section-title-l2">
+                <i class="fas fa-star"></i>
+                Leyendas del Gaming
+                <i class="fas fa-star"></i>
+            </h2>
+            
+            <div class="characters-container-l2" id="cajasimagenes">
+                <!-- Los personajes se cargan dinámicamente aquí -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Mensajes épicos del juego nivel 2 -->
+    <div id="mensajeJuego" class="mensaje-l2"></div>
+
+    <!-- Botones de navegación épicos nivel 2 -->
+    <div class="nav-buttons-l2">
+        <button id="hh" class="nav-btn-l2 secondary-l2" onclick="irAPantallaPrincipal()">
+            <i class="fas fa-arrow-left"></i>
+            <span>Menú Principal</span>
+        </button>
+    </div>
+
+    <script>
+        // Función para redirigir a la pantalla principal
+        function irAPantallaPrincipal() {
+            window.location.href = "../index.html";
+        }
+        
+        // Inicializar el juego cuando la página se carga
+        window.addEventListener('DOMContentLoaded', function() {
+            iniciar();
+            iniciarCronometro();
+            actualizarPuntaje();
+        });
+    </script>
+
+    <!-- Audio épico nivel 2 -->
+    <audio id="musicaFondo" src="../media/MusicaFondo.wav" preload="auto"></audio>
+</body>
+</html>
+

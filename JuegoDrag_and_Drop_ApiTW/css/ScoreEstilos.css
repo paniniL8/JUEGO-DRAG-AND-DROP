@@ -1,0 +1,854 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  font-family: 'Silkscreen', monospace;
+  background: radial-gradient(circle at 50% 35%, #142238, #0c1220 60%, #050911 100%);
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Se elimina el efecto rotatorio de color (inversión) para un look más limpio */
+
+/* Partículas de fondo épicas para puntuación */
+.epic-score-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(4px 4px at 15% 25%, #25d4ff, transparent),
+    radial-gradient(3px 3px at 85% 75%, #ffd34d, transparent),
+    radial-gradient(5px 5px at 55% 15%, #ff5fa6, transparent),
+    radial-gradient(2px 2px at 25% 85%, #a37bff, transparent),
+    radial-gradient(3px 3px at 75% 45%, #3ad27d, transparent),
+    radial-gradient(4px 4px at 35% 65%, #ff7a3d, transparent);
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: scoreParticleJoy 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes scoreParticleJoy {
+  0% { opacity: 0.8; transform: translateY(0px) rotate(0deg) scale(1); }
+  25% { opacity: 1; transform: translateY(-20px) rotate(90deg) scale(1.3); }
+  50% { opacity: 0.9; transform: translateY(-35px) rotate(180deg) scale(1.1); }
+  75% { opacity: 1; transform: translateY(-15px) rotate(270deg) scale(1.4); }
+  100% { opacity: 0.8; transform: translateY(0px) rotate(360deg) scale(1); }
+}
+
+.epic-score-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 30%, #1e314d55, transparent 60%),
+    radial-gradient(circle at 70% 70%, #243c5250, transparent 65%),
+    radial-gradient(circle at 50% 20%, #32224b40, transparent 55%);
+  animation: scoreConicCelebration 12s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes scoreConicCelebration {
+  0% { transform: rotate(0deg) scale(1); filter: blur(0px); }
+  50% { transform: rotate(180deg) scale(1.2); filter: blur(2px); }
+  100% { transform: rotate(360deg) scale(1); filter: blur(0px); }
+}
+
+/* Fuegos artificiales de celebración */
+.celebration-fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: fireworkExplode 3s infinite ease-out;
+}
+
+.firework:nth-child(1) { 
+  top: 20%; left: 20%; 
+  background: #ffd700; 
+  animation-delay: 0s;
+  box-shadow: 0 0 20px #ffd700;
+}
+.firework:nth-child(2) { 
+  top: 15%; right: 25%; 
+  background: #ff006e; 
+  animation-delay: 0.5s;
+  box-shadow: 0 0 20px #ff006e;
+}
+.firework:nth-child(3) { 
+  top: 30%; left: 70%; 
+  background: #00f5ff; 
+  animation-delay: 1s;
+  box-shadow: 0 0 20px #00f5ff;
+}
+.firework:nth-child(4) { 
+  top: 10%; left: 50%; 
+  background: #9d00ff; 
+  animation-delay: 1.5s;
+  box-shadow: 0 0 20px #9d00ff;
+}
+.firework:nth-child(5) { 
+  top: 25%; right: 15%; 
+  background: #00ff66; 
+  animation-delay: 2s;
+  box-shadow: 0 0 20px #00ff66;
+}
+
+@keyframes fireworkExplode {
+  0% { 
+    transform: scale(0) rotate(0deg); 
+    opacity: 0; 
+  }
+  20% { 
+    transform: scale(1) rotate(180deg); 
+    opacity: 1; 
+  }
+  80% { 
+    transform: scale(3) rotate(360deg); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: scale(5) rotate(540deg); 
+    opacity: 0; 
+  }
+}
+
+/* Pantalla principal de felicitaciones épica */
+.epic-congratulations {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Header épico de victoria */
+.victory-header {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.victory-crown {
+  font-size: 4rem;
+  color: #ffd700;
+  margin-bottom: 20px;
+  animation: crownSpin 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px #ffd700);
+}
+
+@keyframes crownSpin {
+  0%, 100% { 
+    transform: rotate(0deg) scale(1); 
+    filter: drop-shadow(0 0 30px #ffd700);
+  }
+  50% { 
+    transform: rotate(10deg) scale(1.1); 
+    filter: drop-shadow(0 0 50px #ffd700);
+  }
+}
+
+.victory-title {
+  font-size: 4.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.title-line {
+  display: block;
+  background: linear-gradient(45deg, #ffd700, #ff006e, #00f5ff, #9d00ff);
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+  animation: victoryTitleFlow 6s ease infinite;
+  line-height: 1.1;
+}
+
+@keyframes victoryTitleFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.victory-subtitle {
+  font-size: 1.8rem;
+  color: #fff;
+  opacity: 0.9;
+  animation: subtitleGlow 3s ease-in-out infinite;
+}
+
+@keyframes subtitleGlow {
+  0%, 100% { 
+    opacity: 0.9; 
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  }
+  50% { 
+    opacity: 1; 
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.player-name {
+  color: #00f5ff;
+  font-weight: 700;
+  text-shadow: 0 0 20px #00f5ff;
+  animation: playerNamePulse 2s ease-in-out infinite;
+}
+
+@keyframes playerNamePulse {
+  0%, 100% { 
+    color: #00f5ff; 
+    text-shadow: 0 0 20px #00f5ff; 
+  }
+  50% { 
+    color: #ffd700; 
+    text-shadow: 0 0 30px #ffd700; 
+  }
+}
+
+/* Sección de estadísticas épicas */
+.stats-section {
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.epic-stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: statCardFloat 8s ease-in-out infinite;
+}
+
+@keyframes statCardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.stat-card.primary {
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+}
+
+.stat-card.secondary {
+  border: 3px solid #00f5ff;
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.5);
+}
+
+.stat-card.tertiary {
+  border: 3px solid #ff006e;
+  box-shadow: 0 0 40px rgba(255, 0, 110, 0.5);
+}
+
+.stat-card:hover {
+  transform: scale(1.05) translateY(-15px);
+  box-shadow: 0 20px 50px rgba(255, 255, 255, 0.3);
+}
+
+.stat-glow {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: statGlowSpin 6s linear infinite;
+}
+
+@keyframes statGlowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.stat-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: statIconBounce 3s ease-in-out infinite;
+}
+
+.stat-card.primary .stat-icon { color: #ffd700; }
+.stat-card.secondary .stat-icon { color: #00f5ff; }
+.stat-card.tertiary .stat-icon { color: #ff006e; }
+
+@keyframes statIconBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  z-index: 2;
+  position: relative;
+}
+
+/* Sección motivacional épica */
+.motivation-section {
+  margin-bottom: 40px;
+}
+
+.motivation-card {
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid #9d00ff;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.motivation-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #9d00ff, #ff006e, #ffd700, #00f5ff, #9d00ff);
+  background-size: 600% 600%;
+  border-radius: 20px;
+  z-index: -1;
+  animation: motivationBorderFlow 8s linear infinite;
+}
+
+@keyframes motivationBorderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.motivation-icon {
+  font-size: 3rem;
+  color: #ffd700;
+  margin-bottom: 20px;
+  animation: motivationIconFly 4s ease-in-out infinite;
+}
+
+@keyframes motivationIconFly {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.motivation-text {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 30px;
+  line-height: 1.4;
+  z-index: 2;
+  position: relative;
+}
+
+.achievement-badges {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  z-index: 2;
+  position: relative;
+}
+
+.badge {
+  background: linear-gradient(45deg, #ff006e, #9d00ff);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: badgeGlow 3s ease-in-out infinite;
+}
+
+@keyframes badgeGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 110, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(255, 0, 110, 0.7); }
+}
+
+/* Sección de leaderboard épica */
+.leaderboard-section {
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.leaderboard-title {
+  font-size: 2.5rem;
+  color: #ffd700;
+  margin-bottom: 20px;
+  text-shadow: 0 0 30px #ffd700;
+  animation: leaderboardTitleGlow 4s ease-in-out infinite;
+}
+
+@keyframes leaderboardTitleGlow {
+  0%, 100% { text-shadow: 0 0 30px #ffd700; }
+  50% { text-shadow: 0 0 50px #ffd700, 0 0 70px #ffd700; }
+}
+
+.leaderboard-title i {
+  margin: 0 15px;
+  animation: crownRotate 6s linear infinite;
+}
+
+@keyframes crownRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.leaderboard-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.table-wrapper {
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid #00f5ff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+}
+
+/* Scroll cuando hay muchos jugadores */
+.table-wrapper {
+  max-height: 420px; /* altura visible */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #00f5ff #051019;
+}
+.table-wrapper::-webkit-scrollbar { width: 10px; }
+.table-wrapper::-webkit-scrollbar-track { background: #051019; }
+.table-wrapper::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#00f5ff,#9d00ff); border-radius: 8px; }
+.table-wrapper::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#00f5ff,#ffd700); }
+
+.epic-leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Silkscreen', monospace;
+}
+
+.epic-leaderboard thead {
+  background: linear-gradient(45deg, #00f5ff, #ff006e);
+}
+
+.epic-leaderboard th {
+  padding: 15px;
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.epic-leaderboard tbody tr {
+  background: rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.epic-leaderboard tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.epic-leaderboard tbody tr:hover {
+  background: rgba(0, 245, 255, 0.2);
+  transform: scale(1.02);
+}
+
+.epic-leaderboard td {
+  padding: 12px 15px;
+  color: white;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Controles de navegación épicos */
+.navigation-section {
+  margin-bottom: 30px;
+}
+
+.nav-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.epic-button {
+  padding: 18px 30px;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.epic-button.primary {
+  background: linear-gradient(45deg, #ffd700, #ff006e);
+  color: white;
+  animation: primaryButtonCelebration 3s ease-in-out infinite;
+}
+
+.epic-button.secondary {
+  background: linear-gradient(45deg, #555, #777);
+  color: white;
+  border: 2px solid #00f5ff;
+}
+
+.epic-button.tertiary {
+  background: linear-gradient(45deg, #9d00ff, #ff006e);
+  color: white;
+  border: 2px solid #ffd700;
+}
+
+.epic-button.toggle {
+  background: linear-gradient(45deg, #00f5ff, #9d00ff);
+  color: white;
+}
+
+@keyframes primaryButtonCelebration {
+  0%, 100% { box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 12px 35px rgba(255, 215, 0, 0.8); }
+}
+
+.epic-button:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.epic-button.primary:hover {
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.9);
+}
+
+.epic-button.secondary:hover {
+  background: linear-gradient(45deg, #00f5ff, #0088cc);
+  border-color: #ff006e;
+}
+
+.epic-button.tertiary:hover {
+  background: linear-gradient(45deg, #ff006e, #ffd700);
+  border-color: #00f5ff;
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+  position: relative;
+}
+
+.button-glow, .button-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+/* Controles de audio épicos */
+.audio-controls-score {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  gap: 15px;
+}
+
+.audio-btn-score {
+  background: linear-gradient(45deg, #ffd700, #ff006e, #00f5ff, #9d00ff);
+  background-size: 300% 300%;
+  border: none;
+  border-radius: 15px;
+  width: 55px;
+  height: 45px;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+  animation: audioScorePulse 4s ease-in-out infinite;
+}
+
+@keyframes audioScorePulse {
+  0%, 100% { 
+    background-position: 0% 50%;
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+  }
+  50% { 
+    background-position: 100% 50%;
+    box-shadow: 0 10px 35px rgba(255, 215, 0, 0.8);
+  }
+}
+
+.audio-btn-score:hover {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 0 12px 35px rgba(255, 215, 0, 0.9);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .victory-title {
+    font-size: 3.5rem;
+  }
+  
+  .epic-stats-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .victory-title {
+    font-size: 2.8rem;
+  }
+  
+  .victory-subtitle {
+    font-size: 1.4rem;
+  }
+  
+  .nav-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .epic-button {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .achievement-badges {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .victory-title {
+    font-size: 2.2rem;
+  }
+  
+  .victory-crown {
+    font-size: 3rem;
+  }
+  
+  .stat-card {
+    padding: 20px;
+  }
+  
+  .motivation-card {
+    padding: 25px;
+  }
+  
+  .motivation-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* -------------------------------------------------------------- */
+/* Overrides de atenuación para remover aspecto "color invertido" */
+/* y dejar la pantalla final más limpia, legible y profesional.   */
+/* Se aplican solo cuando el <body> tiene la clase .final-score   */
+/* (ya añadida en FinalScore.html).                              */
+/* -------------------------------------------------------------- */
+
+.final-score .victory-title {
+  /* Quitar el brillo exagerado y el gran flujo multicolor */
+  text-shadow: 0 0 18px rgba(255,255,255,0.35), 0 0 4px rgba(255,255,255,0.4);
+  filter: none;
+}
+
+.final-score .title-line {
+  /* Removemos gradiente y animación para máxima nitidez */
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: initial;
+  color: #e6f8ff; /* tono claro legible */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.65), 0 0 6px rgba(0,200,255,0.35);
+  animation: none;
+}
+
+.final-score .victory-crown {
+  filter: drop-shadow(0 0 18px #ffd700);
+  animation-duration: 6s; /* Menos agitada */
+}
+
+.final-score .player-name {
+  animation: playerNamePulse 4s ease-in-out infinite; /* Pulso más calmado */
+}
+
+/* Tarjetas: reducir contraste y animaciones fuertes */
+.final-score .stat-card {
+  background: rgba(5, 10, 18, 0.82);
+  border-radius: 18px;
+  animation: statCardFloat 14s ease-in-out infinite; /* Movimiento más lento */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+}
+
+.final-score .stat-card.primary,
+.final-score .stat-card.secondary,
+.final-score .stat-card.tertiary {
+  border-width: 2px;
+  box-shadow: none; /* Quitamos glow intenso */
+  position: relative;
+}
+
+/* Sutil borde con gradiente suave reutilizable */
+.final-score .stat-card.primary::before,
+.final-score .stat-card.secondary::before,
+.final-score .stat-card.tertiary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px; /* grosor del borde */
+  background: linear-gradient(120deg, rgba(255,215,0,0.85), rgba(0,245,255,0.65), rgba(157,0,255,0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Ajuste de color interno por tipo - ahora solo el ícono cambia fuerte */
+.final-score .stat-card.primary { border-color: rgba(255,215,0,0.55); }
+.final-score .stat-card.secondary { border-color: rgba(0,245,255,0.45); }
+.final-score .stat-card.tertiary { border-color: rgba(255,0,110,0.45); }
+
+.final-score .stat-icon {
+  animation: statIconBounce 5s ease-in-out infinite; /* Menos saltos */
+  text-shadow: 0 0 14px rgba(255,255,255,0.25);
+}
+
+.final-score .stat-value {
+  text-shadow: 0 0 12px rgba(255,255,255,0.35);
+}
+
+.final-score .stat-card:hover {
+  transform: scale(1.03) translateY(-8px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+
+/* Leaderboard más neutro */
+.final-score .table-wrapper {
+  background: rgba(5, 10, 18, 0.85);
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 0 22px rgba(0,245,255,0.18);
+}
+
+.final-score .epic-leaderboard thead {
+  background: linear-gradient(90deg, rgba(0,245,255,0.55), rgba(255,215,0,0.55));
+}
+
+.final-score .epic-leaderboard tbody tr:hover {
+  background: rgba(0, 245, 255, 0.12);
+  transform: scale(1.01);
+}
+
+/* Botones menos saturados */
+.final-score .epic-button.primary {
+  background: linear-gradient(45deg, #ffce40, #ff4d82);
+  animation: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+.final-score .epic-button.primary:hover {
+  box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+}
+
+.final-score .epic-button.toggle {
+  background: linear-gradient(45deg, #00b4d6, #7c32d9);
+}
+
+.final-score .audio-btn-score {
+  animation: none;
+  background: linear-gradient(120deg, #ffce40, #00c8ff);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+}
+
+.final-score .audio-btn-score:hover {
+  transform: scale(1.1) rotate(0deg);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+}
+
+/* Reducción de intensidad de partículas y glow al estar en modo final-score */
+.final-score .epic-score-particles,
+.final-score .epic-score-glow,
+.final-score .celebration-fireworks {
+  opacity: 0.55; /* Mantener ambiente pero no distraer */
+}
+
+/* Scrollbar más discreto dentro del modo final */
+.final-score .table-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,#00b4d6,#7c32d9);
+}
+.final-score .table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,#00c8ff,#ffce40);
+}

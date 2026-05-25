@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="../media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" type="text/css" href="../css/estilosA.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <title>PixelQuest - Portal de Entrada</title>
+</head>
+
+<body>
+  <!-- Partículas de fondo épicas -->
+  <div class="epic-alias-particles"></div>
+  <div class="epic-alias-glow"></div>
+  
+  <!-- Elementos de decoración épicos -->
+  <div class="floating-icons">
+    <i class="fas fa-gamepad floating-icon"></i>
+    <i class="fas fa-crown floating-icon"></i>
+    <i class="fas fa-star floating-icon"></i>
+    <i class="fas fa-trophy floating-icon"></i>
+    <i class="fas fa-bolt floating-icon"></i>
+    <i class="fas fa-gem floating-icon"></i>
+  </div>
+
+  <!-- Contenedor principal épico -->
+  <div class="epic-main-container">
+    <!-- Header épico -->
+    <header class="epic-header">
+      <div class="logo-container">
+        <img src="../media/logo-Photoroom.png-Photoroom.png" alt="PixelQuest Logo" class="epic-logo">
+      </div>
+      <h1 class="epic-title">
+        <span class="title-word">Pixel</span>
+        <span class="title-word">Quest</span>
+        <div class="title-subtitle">Portal de Entrada</div>
+      </h1>
+    </header>
+
+    <!-- Formulario épico de entrada -->
+    <main class="epic-form-container">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <i class="fas fa-user-ninja form-icon"></i>
+          <h2 class="form-title">Identifica tu Leyenda</h2>
+          <p class="form-subtitle">Ingresa tu alias épico para comenzar la aventura</p>
+        </div>
+
+        <div class="input-container">
+          <label for="alias" class="epic-label">
+            <i class="fas fa-shield-alt"></i>
+            Alias del Guerrero
+          </label>
+          <div class="input-wrapper">
+            <input type="text" id="alias" class="epic-input" placeholder="Ej: DragonSlayer2024" maxlength="20">
+            <div class="input-border"></div>
+          </div>
+        </div>
+
+        <div class="button-container">
+          <button id="ingresar" class="epic-button primary">
+            <span class="button-content">
+              <i class="fas fa-sword"></i>
+              <span class="button-text">Comenzar Aventura</span>
+            </span>
+            <div class="button-glow"></div>
+          </button>
+          
+          <a href="../index.html" class="epic-button secondary">
+            <span class="button-content">
+              <i class="fas fa-arrow-left"></i>
+              <span class="button-text">Regresar</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Estadísticas épicas -->
+        <div id="estadisticas" class="stats-container">
+          <!-- Las estadísticas se cargan dinámicamente aquí -->
+        </div>
+      </div>
+
+      <!-- Panel de información -->
+      <div class="info-panel">
+        <div class="info-card">
+          <i class="fas fa-info-circle"></i>
+          <h3>¿Listo para la aventura?</h3>
+          <p>Arrastra personajes épicos a sus hogares correspondientes</p>
+          <div class="info-stats">
+            <div class="stat">
+              <i class="fas fa-clock"></i>
+              <span>Tiempo límite</span>
+            </div>
+            <div class="stat">
+              <i class="fas fa-star"></i>
+              <span>Puntos épicos</span>
+            </div>
+            <div class="stat">
+              <i class="fas fa-trophy"></i>
+              <span>Tabla de honor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer épico -->
+    <footer class="epic-footer">
+      <div class="footer-content">
+        <p>© 2024 PixelQuest - El mejor juego de drag & drop</p>
+        <div class="social-icons">
+          <i class="fab fa-discord"></i>
+          <i class="fab fa-twitch"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/databaseUtils.js"></script>
+  <script src="../js/contadorTiempo.js"></script>
+  <script src="../js/aliasPortal.js"></script>
+  
+  <!-- Script para efectos épicos -->
+  <script>
+    // Animación de entrada épica
+    anime({
+      targets: '.epic-title .title-word',
+      translateY: [-50, 0],
+      opacity: [0, 1],
+      scale: [0.8, 1],
+      duration: 1000,
+      delay: anime.stagger(200),
+      easing: 'easeOutElastic(1, .6)'
+    });
+
+    // Animación de partículas flotantes
+    anime({
+      targets: '.floating-icon',
+      translateY: [0, -20],
+      rotate: '1turn',
+      duration: 3000,
+      loop: true,
+      direction: 'alternate',
+      delay: anime.stagger(500),
+      easing: 'easeInOutSine'
+    });
+
+    // Efecto de typing en el input
+    const input = document.getElementById('alias');
+    input.addEventListener('input', function() {
+      this.style.borderColor = this.value.length > 0 ? '#00f5ff' : '#666';
+    });
+
+    // Efecto épico en el botón
+    document.getElementById('ingresar').addEventListener('click', function() {
+      if (input.value.trim().length > 0) {
+        anime({
+          targets: this,
+          scale: [1, 0.95, 1.05, 1],
+          duration: 300,
+          complete: () => {
+            // Aquí iría la lógica para procesar el alias
+            console.log('Alias ingresado:', input.value);
+          }
+        });
+      } else {
+        // Animación de error
+        anime({
+          targets: '.input-wrapper',
+          translateX: [-10, 10, -5, 5, 0],
+          duration: 300
+        });
+      }
+    });
+  </script>
+</body>
+</html>

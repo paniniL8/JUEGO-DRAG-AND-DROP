@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../css/creditos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <title>Créditos Épicos - PixelQuest Legends</title>
+</head>
+
+<body>
+    <!-- Partículas de fondo épicas -->
+    <div class="epic-credits-particles"></div>
+    <div class="epic-credits-glow"></div>
+    
+    <!-- Elementos decorativos -->
+    <div class="floating-elements">
+        <div class="floating-star"></div>
+        <div class="floating-star"></div>
+        <div class="floating-star"></div>
+        <div class="floating-star"></div>
+        <div class="floating-star"></div>
+    </div>
+
+    <!-- Contenedor principal de créditos -->
+    <div class="epic-credits-container">
+        <!-- Header épico -->
+        <header class="credits-header">
+            <div class="header-glow"></div>
+            <h1 class="credits-title">
+                <span class="title-part">Legends</span>
+                <span class="title-part">Behind</span>
+                <span class="title-part">PixelQuest</span>
+            </h1>
+            <p class="credits-subtitle">Los héroes que hicieron posible esta épica aventura</p>
+        </header>
+
+        <!-- Canvas para efectos avanzados -->
+        <div class="canvas-container">
+            <canvas id="canvasCredits" width="800" height="600"></canvas>
+            <div class="canvas-overlay">
+                <div class="credits-content">
+                    <!-- Sección de desarrolladores -->
+                    <div class="credit-section">
+                        <div class="section-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de navegación épicos -->
+        <div class="navigation-controls">
+            <button class="epic-nav-button" onclick="irAPantallaPrincipal()">
+                <span class="button-content">
+                    <i class="fas fa-home"></i>
+                    <span>Regresar al Portal</span>
+                </span>
+                <div class="button-particles"></div>
+            </button>
+            
+            <button class="epic-nav-button secondary" onclick="window.print()">
+                <span class="button-content">
+                    <i class="fas fa-download"></i>
+                    <span>Guardar Créditos</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer épico -->
+    <footer class="epic-footer">
+        <div class="footer-content">
+            <p>© 2024 PixelQuest - Una experiencia épica de gaming</p>
+            <div class="social-links">
+                <i class="fab fa-github"></i>
+                <i class="fab fa-discord"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para redirigir a la pantalla principal
+        function irAPantallaPrincipal() {
+            window.location.href = "../index.html";
+        }
+
+        // Animaciones épicas al cargar (versión original)
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.credit-card',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutElastic(1, .6)'
+            });
+
+            anime({
+                targets: '.tech-item',
+                scale: [0, 1],
+                rotate: [180, 0],
+                duration: 600,
+                delay: anime.stagger(100, {start: 1000}),
+                easing: 'easeOutBack'
+            });
+
+            anime({
+                targets: '.title-part',
+                translateX: [-100, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                delay: anime.stagger(300),
+                easing: 'easeOutExpo'
+            });
+
+            document.querySelectorAll('.epic-nav-button').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this.querySelector('.button-particles'),
+                        scale: [0, 1],
+                        opacity: [0, 1, 0],
+                        duration: 600,
+                        easing: 'easeOutQuad'
+                    });
+                });
+            });
+        });
+    </script>
+    
+    <script src="../js/creditos.js"></script>
+</body>
+</html>

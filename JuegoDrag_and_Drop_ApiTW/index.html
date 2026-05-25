@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="media/logo-Photoroom.png-Photoroom.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anta&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="js/principal.js"></script>
+    <title>PixelQuest - Epic Gaming Adventure</title>
+   
+</head>
+<body>
+    <!-- Partículas de fondo épicas -->
+    <div class="epic-particles"></div>
+    <div class="epic-glow-effects"></div>
+    
+    <!-- Controles de audio mejorados -->
+    <div class="epic-audio-controls">
+        <button id="b1" class="epic-audio-btn" onclick="PlayAudio()" title="Reproducir música épica">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button id="b2" class="epic-audio-btn" onclick="PauseAudio()" title="Pausar música">
+            <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+    </div>
+
+    <div id="overlay" class="epic-main-container">
+        <!-- Título épico con efectos -->
+        <div class="epic-title-container">
+            <img id="logo" class="epic-logo left" src="media/logo-Photoroom.png-Photoroom.png" alt="Logo del juego">
+            <h1 id="title" class="epic-title">
+                <span class="title-glow">P</span><span class="title-glow">i</span><span class="title-glow">x</span><span class="title-glow">e</span><span class="title-glow">l</span>
+                <span class="title-glow epic-quest">Q</span><span class="title-glow epic-quest">u</span><span class="title-glow epic-quest">e</span><span class="title-glow epic-quest">s</span><span class="title-glow epic-quest">t</span>
+            </h1>
+            <img id="logo" class="epic-logo right" src="media/logo-Photoroom.png-Photoroom.png" alt="Logo del juego">
+        </div>
+        
+        <!-- Subtítulo épico -->
+        <p id="subtitle" class="epic-subtitle">
+            <i class="fas fa-gamepad epic-icon"></i>
+            ¡Ayuda a los personajes de videojuegos a encontrar sus casas y descubre los sonidos de cada uno!
+            <i class="fas fa-home epic-icon"></i>
+        </p>
+        
+        <!-- Botones épicos -->
+        <div class="epic-buttons-container">
+            <a href="pages/pantallaAlias.html" id="startButton" class="epic-start-button">
+                <i class="fas fa-play"></i>
+                ¡Comenzar el juego!
+                <span class="button-glow"></span>
+            </a>
+            
+            <a href="pages/creditos.html" id="creditsButton" class="epic-credits-button">
+                <i class="fas fa-users"></i>
+                Créditos y Autores
+                <span class="button-glow"></span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Audio con configuración mejorada -->
+    <audio id="musicaFondo" src="media/MusicaFondo.wav" preload="auto"></audio>
+</body>
+</html>
